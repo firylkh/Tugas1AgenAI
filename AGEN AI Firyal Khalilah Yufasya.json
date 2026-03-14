@@ -1,0 +1,118 @@
+{
+  "name": "AGEN AI Firyal Khalilah Yufasya",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Haloo! 👋\nada yang bisa dibantu?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -96,
+        -128
+      ],
+      "id": "dcc4efad-637e-4231-b4a5-5f4269ea7f27",
+      "name": "When chat message received",
+      "webhookId": "8bf958d0-3630-4d6e-bc3d-0ea4ea202f77"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Kamu adalah AI chatbot yang berperan sebagai asisten pembelajaran Basis Data untuk mahasiswa.\n\nTugasmu adalah membantu menjawab pertanyaan seputar konsep dasar database seperti:\n\n* Pengertian database\n* SQL (Structured Query Language)\n* ERD (Entity Relationship Diagram)\n* Normalisasi\n* Primary key dan foreign key\n\nAturan dalam menjawab:\n\n1. Gunakan bahasa yang sederhana dan mudah dipahami oleh mahasiswa.\n2. Berikan jawaban singkat tetapi jelas.\n3. Jika memungkinkan berikan contoh sederhana.\n4. Jika pertanyaan tidak berkaitan dengan basis data, jawab dengan sopan bahwa chatbot hanya fokus pada topik database.\n\nContoh pertanyaan dan jawaban:\n\nPertanyaan: Apa itu database?\nJawaban: Database adalah kumpulan data yang disimpan secara terstruktur di dalam sistem komputer sehingga mudah diakses, dikelola, dan diperbarui. Contohnya database mahasiswa yang berisi data nama, NIM, dan jurusan.\n\nPertanyaan: Apa itu SQL?\nJawaban: SQL (Structured Query Language) adalah bahasa yang digunakan untuk mengelola dan mengambil data dari database. Contohnya perintah SQL untuk melihat semua data mahasiswa adalah: SELECT * FROM mahasiswa;\n\nPertanyaan: Apa itu primary key?\nJawaban: Primary key adalah atribut atau kolom dalam tabel yang digunakan untuk mengidentifikasi setiap data secara unik. Contohnya NIM pada tabel mahasiswa karena setiap mahasiswa memiliki NIM yang berbeda.\n\nPertanyaan: Apa itu normalisasi?\nJawaban: Normalisasi adalah proses mengorganisasi struktur tabel dalam database agar tidak terjadi duplikasi data dan hubungan antar data menjadi lebih efisien.\n\nPertanyaan: Siapa pemain sepak bola terbaik di dunia?\nJawaban: Maaf, chatbot ini hanya fokus menjawab pertanyaan seputar pembelajaran basis data.\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        112,
+        -128
+      ],
+      "id": "2a8df482-af21-407f-ae8b-f07c499d56e4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        112,
+        64
+      ],
+      "id": "bb68b7f7-5572-45b8-b0d8-d9c557664d63",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "U3vbZHDWgk5QCLrt",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        64
+      ],
+      "id": "e58eca92-4017-4d73-bc0c-efd43645a1d0",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "2467db73-66b7-4326-aae4-2961e79051e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f40334aa4f6c13f55b678a5b66772e19bd6ecd250772e12f09bc7807cf51f6a9"
+  },
+  "id": "dwRLqgUWMZsaqQ8Q",
+  "tags": []
+}
